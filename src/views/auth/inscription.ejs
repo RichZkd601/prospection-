@@ -1,0 +1,44 @@
+<%- include('../layouts/header', { titre: 'Inscription' }) %>
+
+<section class="page-auth">
+  <h1>Créer un compte</h1>
+
+  <% if (erreur) { %>
+    <p class="message message--erreur"><%= erreur %></p>
+  <% } %>
+
+  <form method="post" action="/inscription" class="form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+
+    <fieldset>
+      <legend>Je suis</legend>
+      <label>
+        <input type="radio" name="role" value="freelance" <%= role === 'freelance' ? 'checked' : '' %> />
+        Freelance
+      </label>
+      <label>
+        <input type="radio" name="role" value="commercial" <%= role === 'commercial' ? 'checked' : '' %> />
+        Commercial indépendant
+      </label>
+    </fieldset>
+
+    <label>Prénom
+      <input type="text" name="prenom" required />
+    </label>
+    <label>Nom
+      <input type="text" name="nom" required />
+    </label>
+    <label>Email
+      <input type="email" name="email" required />
+    </label>
+    <label>Mot de passe
+      <input type="password" name="motDePasse" minlength="10" required />
+    </label>
+
+    <button type="submit" class="button button--primary">Créer mon compte</button>
+  </form>
+
+  <p><a href="/connexion">J'ai déjà un compte</a></p>
+</section>
+
+<%- include('../layouts/footer') %>

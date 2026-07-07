@@ -1,0 +1,9 @@
+<%- include('../layouts/header', { titre: 'Mon tableau de bord' }) %>
+
+<section class="page-app">
+  <h1>Bonjour <%= user.prenom %></h1>
+  <p>Statut actuel : <strong><%= user.statut %></strong></p>
+  <p>{{TEXTE_DASHBOARD_FREELANCE_PROCHAINE_ACTION}}</p>
+</section>
+
+<%- include('../layouts/footer') %>

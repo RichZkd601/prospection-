@@ -1,0 +1,25 @@
+<%- include('../layouts/header', { titre: 'Connexion' }) %>
+
+<section class="page-auth">
+  <h1>Connexion</h1>
+
+  <% if (erreur) { %>
+    <p class="message message--erreur"><%= erreur %></p>
+  <% } %>
+
+  <form method="post" action="/connexion" class="form">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+    <label>Email
+      <input type="email" name="email" required />
+    </label>
+    <label>Mot de passe
+      <input type="password" name="motDePasse" required />
+    </label>
+    <button type="submit" class="button button--primary">Se connecter</button>
+  </form>
+
+  <p><a href="/mot-de-passe-oublie">Mot de passe oublié ?</a></p>
+  <p><a href="/inscription">Créer un compte</a></p>
+</section>
+
+<%- include('../layouts/footer') %>

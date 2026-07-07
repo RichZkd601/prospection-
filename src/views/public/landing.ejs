@@ -1,0 +1,21 @@
+<%- include('../layouts/header', { titre: 'Accueil' }) %>
+
+<section class="hero">
+  <h1>{{TEXTE_LANDING_TITRE}}</h1>
+  <p>{{TEXTE_LANDING_SOUS_TITRE}}</p>
+</section>
+
+<section class="split-blocks">
+  <div class="card">
+    <h2>Vous êtes freelance</h2>
+    <p>{{TEXTE_LANDING_BLOC_FREELANCE}}</p>
+    <a class="button button--primary" href="/sas">Découvrir Le Sas</a>
+  </div>
+  <div class="card">
+    <h2>Vous êtes commercial indépendant</h2>
+    <p>{{TEXTE_LANDING_BLOC_COMMERCIAL}}</p>
+    <a class="button button--primary" href="/academie">Découvrir L'Académie</a>
+  </div>
+</section>
+
+<%- include('../layouts/footer') %>

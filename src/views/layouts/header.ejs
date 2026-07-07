@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title><%= typeof titre !== 'undefined' ? titre + ' — La Passerelle' : 'La Passerelle' %></title>
+  <link rel="stylesheet" href="/css/app.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-header__logo" href="/">La Passerelle</a>
+    <nav class="site-header__nav">
+      <% if (typeof user !== 'undefined' && user) { %>
+        <a href="<%= user.role === 'admin' ? '/app/admin' : user.role === 'commercial' ? '/app/c' : '/app/f' %>">Mon espace</a>
+        <form method="post" action="/deconnexion" class="inline-form">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+          <button type="submit" class="link-button">Déconnexion</button>
+        </form>
+      <% } else { %>
+        <a href="/connexion">Connexion</a>
+        <a href="/inscription" class="button button--primary">S'inscrire</a>
+      <% } %>
+    </nav>
+  </header>
+  <main class="site-main">

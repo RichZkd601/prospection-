@@ -1,0 +1,21 @@
+<%- include('../layouts/header', { titre: 'Mot de passe oublié' }) %>
+
+<section class="page-auth">
+  <h1>Mot de passe oublié</h1>
+
+  <% if (envoye) { %>
+    <p class="message message--succes">
+      Si un compte existe avec cet email, un lien de réinitialisation vient d'être envoyé.
+    </p>
+  <% } else { %>
+    <form method="post" action="/mot-de-passe-oublie" class="form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+      <label>Email
+        <input type="email" name="email" required />
+      </label>
+      <button type="submit" class="button button--primary">Envoyer le lien</button>
+    </form>
+  <% } %>
+</section>
+
+<%- include('../layouts/footer') %>

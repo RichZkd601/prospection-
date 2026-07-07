@@ -1,0 +1,25 @@
+<%- include('../layouts/header', { titre: 'Réinitialiser le mot de passe' }) %>
+
+<section class="page-auth">
+  <h1>Réinitialiser le mot de passe</h1>
+
+  <% if (erreur) { %>
+    <p class="message message--erreur"><%= erreur %></p>
+  <% } %>
+
+  <% if (valide) { %>
+    <form method="post" action="/reinitialiser-mot-de-passe" class="form">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>" />
+      <input type="hidden" name="token" value="<%= token %>" />
+      <label>Nouveau mot de passe
+        <input type="password" name="motDePasse" minlength="10" required />
+      </label>
+      <button type="submit" class="button button--primary">Réinitialiser</button>
+    </form>
+  <% } else { %>
+    <p class="message message--erreur">Ce lien de réinitialisation est invalide ou expiré.</p>
+    <p><a href="/mot-de-passe-oublie">Demander un nouveau lien</a></p>
+  <% } %>
+</section>
+
+<%- include('../layouts/footer') %>
